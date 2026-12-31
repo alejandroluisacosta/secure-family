@@ -26,8 +26,9 @@ grandparents). Its credibility depends on keeping these promises:
 
 ## Non-derivable facts
 
-- Deployed to GitHub Pages under `/secure-family/`. That is why routing uses
-  the URL hash and `vite.config.js` sets `base: './'`. Keep both.
+- Deployed to GitHub Pages at the root of `securefamily.alejandroluis.com`
+  (previously under `/secure-family/`). Routing uses the URL hash and
+  `vite.config.js` sets `base: './'` so it works at either path. Keep both.
 - The source runs as plain browser modules with no build step, and tests use
   Node's built-in runner. Keep it that way: no frameworks, and no new
   dependency unless its value clearly outweighs its maintenance cost.

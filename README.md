@@ -46,7 +46,7 @@ Traffic light: 8 or more safe answers is green, 5 to 7 is amber, fewer than 5 is
 
 ## Deploy
 
-The site is published with GitHub Pages at https://alejandroluisacosta.github.io/secure-family/.
+The site is published with GitHub Pages at https://securefamily.alejandroluis.com. The custom domain is set in **Settings → Pages**; because the site is deployed by GitHub Actions, a `CNAME` file in the repo would be ignored.
 
 `.github/workflows/deploy.yml` runs the tests on every pull request. On every push to `main` it also builds the site and publishes it. One-time setup: **Settings → Pages → Source: GitHub Actions**.
 
