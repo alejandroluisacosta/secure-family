@@ -14,6 +14,8 @@ import {
   startGame,
   tick,
 } from '../src/lib/games.js';
+import { t } from '../src/lib/i18n.js';
+import { gameView } from '../src/views/game.js';
 import { SCREEN_NAMES } from '../src/views/phone.js';
 
 const noProgress = { played: {}, practice: {}, noClock: false };
@@ -95,6 +97,52 @@ test('each practice has 5 messages, with scams and genuine ones', () => {
     assert.equal(messages.length, 5, id);
     assert.ok(messages.some((message) => message.scam === true), id);
     assert.ok(messages.some((message) => message.scam === false), id);
+  }
+});
+
+test('the drawn message only leads to its own choices and marks every warning sign', () => {
+  const collect = (value, key) => {
+    if (value === null || typeof value !== 'object') return [];
+    return [...(key in value ? [value[key]] : []), ...Object.values(value).flatMap((item) => collect(item, key))];
+  };
+  for (const game of games) {
+    const choices = game.steps[game.first].choices.map((choice) => choice.target);
+    for (const target of collect(game.phone, 'target')) {
+      assert.ok(choices.includes(target), `${game.id} phone → ${target}`);
+    }
+    assert.deepEqual(collect(game.phone, 'sign').sort(), game.signs.map((_, i) => i + 1), `${game.id} signs`);
+  }
+});
+
+test('every screen of every game can be drawn in both languages, with no text missing', () => {
+  const finished = (game) => ({ ...noProgress, practice: { [game.id]: 3 } });
+  for (const game of games) {
+    const start = startGame(game);
+    const positions = [
+      ...[...Object.keys(game.steps), 'todo', 'signs', 'moral'].map((step) => ({ ...start, step })),
+      { ...start, step: 'score', answers: game.messages.map((message) => message.scam) },
+      { ...start, step: 'score', answers: game.messages.map((message) => !message.scam) },
+      ...game.messages.flatMap((_, message) => {
+        const question = { ...start, step: 'practice', message };
+        return [question, answerMessage(question, true), answerMessage(question, false)];
+      }),
+    ];
+    for (const lang of ['en', 'es']) {
+      for (const saved of [noProgress, finished(game), { ...noProgress, noClock: true }]) {
+        const translate = (key, vars) => {
+          const text = t(lang, key, vars);
+          assert.notEqual(text, key, `interface text ${key}`);
+          return text;
+        };
+        const ctx = { state: { games: saved }, lang, t: translate };
+        for (const position of positions) {
+          const name = `${game.id}/${position.step} ${lang}`;
+          const html = gameView(ctx, game, position);
+          assert.ok(!html.includes('undefined'), `${name} shows "undefined"`);
+          assert.doesNotMatch(html, /<(h1|p|strong|button|a|li|div)\b[^>]*>\s*<\/\1>/, `${name} has an empty text`);
+        }
+      }
+    }
   }
 });
 
