@@ -50,13 +50,16 @@ export function homeView(ctx) {
         ${progressBar({ percent: progress.percent })}
       </a>
 
-      <div class="card card--dashed">
-        <span class="icon-tile">${icon('message', 22)}</span>
-        <span class="stack-tight">
-          <span class="card__title card__title--small">${escapeHtml(t('homeScamTitle'))}</span>
-          <span class="card__text card__text--muted">${escapeHtml(t('homeScamText'))}</span>
+      <a class="card card--link" href="#/games" data-key="cta-games">
+        <span class="card__row">
+          <span class="icon-tile">${icon('message', 22)}</span>
+          <span class="stack-tight card__grow">
+            <span class="card__title">${escapeHtml(t('homeScamTitle'))}</span>
+            <span class="card__text card__text--muted">${escapeHtml(t('homeScamText'))}</span>
+          </span>
+          ${icon('chevronRight', 22, 'icon--accent')}
         </span>
-      </div>
+      </a>
 
       ${privacyNote(ctx)}
     </div>`;

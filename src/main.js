@@ -1,5 +1,16 @@
 import { questions } from './content/questions.js';
 import { checklist } from './content/checklist.js';
+import { games } from './content/games.js';
+import {
+  answerMessage,
+  CLOCK_SECONDS,
+  gamesRoute,
+  goToStep,
+  nextMessage,
+  recordProgress,
+  startGame,
+  tick,
+} from './lib/games.js';
 import { detectLanguage, t } from './lib/i18n.js';
 import { itemStatusFromAnswers } from './lib/scoring.js';
 import * as storage from './lib/storage.js';
@@ -7,6 +18,9 @@ import { homeView } from './views/home.js';
 import { checkupView } from './views/checkup.js';
 import { resultView } from './views/result.js';
 import { checklistView } from './views/checklist.js';
+import { gamesView } from './views/games.js';
+import { gameView } from './views/game.js';
+import { clockIsLow, clockText } from './views/phone.js';
 import { welcomeView } from './views/welcome.js';
 
 const app = document.getElementById('main');
@@ -17,7 +31,8 @@ let state = storage.load();
 let choosingLanguage = !state.lang;
 if (!state.lang) state.lang = detectLanguage(navigator.languages || [navigator.language]);
 if (!state.device) state.device = detectDevice(navigator.userAgent);
-const session = { open: null, confirmClear: false };
+// play is the game being played: { game, position }.
+const session = { open: null, confirmClear: false, play: null };
 let lastRouteKey = null;
 
 function detectDevice(userAgent = '') {
@@ -43,6 +58,7 @@ export function parseRoute(hash) {
   }
   if (parts[0] === 'result') return { name: 'result' };
   if (parts[0] === 'checklist') return { name: 'checklist', open: params.get('open') };
+  if (parts[0] === 'games') return gamesRoute(games, parts[1]);
   return { name: 'home' };
 }
 
@@ -51,7 +67,8 @@ function go(hash) {
   else location.hash = hash;
 }
 
-function render() {
+/** newStep: a game moved to another step, so treat it like arriving at a new screen. */
+function render({ newStep = false } = {}) {
   if (choosingLanguage) {
     app.innerHTML = welcomeView();
     document.documentElement.lang = 'en';
@@ -76,6 +93,14 @@ function render() {
     history.replaceState(null, '', '#/checklist');
   }
 
+  let routeKey = route.name;
+  if (route.name === 'checkup') routeKey = `checkup-${route.index}`;
+  if (route.name === 'game') routeKey = `game-${route.game.id}`;
+
+  // Opening a game always starts it from the beginning.
+  if (route.name !== 'game') session.play = null;
+  else if (routeKey !== lastRouteKey) session.play = { game: route.game, position: startGame(route.game) };
+
   const focusedKey = document.activeElement?.dataset?.key;
 
   // Entering the check-up from another screen plays a short intro; moving between questions doesn't.
@@ -86,14 +111,16 @@ function render() {
   if (route.name === 'checkup') html = checkupView(ctx, route.index, { intro });
   else if (route.name === 'result') html = resultView(ctx);
   else if (route.name === 'checklist') html = checklistView(ctx);
+  else if (route.name === 'games') html = gamesView(ctx);
+  else if (route.name === 'game') html = gameView(ctx, route.game, session.play.position);
   else html = homeView(ctx);
 
+  app.classList.toggle('app--wide', route.name === 'games' || route.name === 'game');
   app.innerHTML = html;
   document.documentElement.lang = state.lang;
   document.title = state.lang === 'es' ? 'Secure Family · Protege a tu familia' : 'Secure Family · Keep your family safe';
   document.querySelector('.skip-link').textContent = t(state.lang, 'skip');
 
-  const routeKey = route.name === 'checkup' ? `checkup-${route.index}` : route.name;
   if (routeKey !== lastRouteKey) session.confirmClear = false;
   const routeChanged = lastRouteKey !== null && routeKey !== lastRouteKey;
   const firstRender = lastRouteKey === null;
@@ -103,12 +130,52 @@ function render() {
     const el = document.getElementById(`item-${scrollToItem}`);
     el?.scrollIntoView({ block: 'start' });
     el?.querySelector('.item__toggle')?.focus({ preventScroll: true });
-  } else if (routeChanged) {
+  } else if (routeChanged || newStep) {
     window.scrollTo(0, 0);
     app.querySelector('h1[tabindex="-1"]')?.focus({ preventScroll: true });
   } else if (!firstRender && focusedKey) {
     app.querySelector(`[data-key="${CSS.escape(focusedKey)}"]`)?.focus({ preventScroll: true });
   }
+}
+
+/** Shows another point of the current game and saves what it completes. */
+function showPosition(position) {
+  const { game } = session.play;
+  session.play = { game, position };
+  state.games = recordProgress(state.games, game, position);
+  persist();
+  render({ newStep: true });
+}
+
+function openBrandNote() {
+  return app.querySelector('.brand-note:not([hidden])');
+}
+
+function closeBrandNote({ returnFocus = false } = {}) {
+  const note = openBrandNote();
+  if (!note) return;
+  note.hidden = true;
+  const name = app.querySelector('.brand-name');
+  name?.setAttribute('aria-expanded', 'false');
+  if (returnFocus) name?.focus({ preventScroll: true });
+}
+
+/** One second of the scammer's clock. Only the clock's own text changes, so focus stays put. */
+function clockTick() {
+  if (!session.play) return;
+  const { game, position } = session.play;
+  const next = tick(game, position, {
+    paused: document.hidden || openBrandNote() !== null,
+    noClock: state.games.noClock,
+  });
+  if (next === position) return;
+  if (next.step !== position.step) {
+    showPosition(next);
+    return;
+  }
+  session.play = { game, position: next };
+  app.querySelector('.clock').classList.toggle('clock--low', clockIsLow(next.seconds));
+  app.querySelector('.clock__time').textContent = clockText(next.seconds);
 }
 
 const actions = {
@@ -167,6 +234,51 @@ const actions = {
     render();
   },
 
+  'game-step'(el) {
+    showPosition(goToStep(session.play.game, session.play.position, el.dataset.target));
+  },
+
+  'restart-game'() {
+    showPosition(startGame(session.play.game));
+  },
+
+  // Replaces the address, so the back button still goes to the games page.
+  'next-game'(el) {
+    location.replace(`#/games/${el.dataset.slug}`);
+  },
+
+  'practice-answer'(el) {
+    showPosition(answerMessage(session.play.position, el.dataset.scam === 'true'));
+  },
+
+  'practice-next'() {
+    showPosition(nextMessage(session.play.game, session.play.position));
+  },
+
+  'toggle-clock'() {
+    state.games.noClock = !state.games.noClock;
+    session.play.position = { ...session.play.position, seconds: CLOCK_SECONDS };
+    persist();
+    render();
+  },
+
+  'brand-note'(el) {
+    if (openBrandNote()) {
+      closeBrandNote();
+      return;
+    }
+    const note = app.querySelector('.brand-note');
+    const wrapperTop = note.parentElement.getBoundingClientRect().top;
+    note.style.top = `${el.getBoundingClientRect().bottom - wrapperTop + 8}px`;
+    note.hidden = false;
+    el.setAttribute('aria-expanded', 'true');
+    note.querySelector('button').focus({ preventScroll: true });
+  },
+
+  'close-brand-note'() {
+    closeBrandNote({ returnFocus: true });
+  },
+
   // Two taps instead of a browser dialog: clearer for everyone, and dialogs are blocked in some embeds.
   clear() {
     if (!session.confirmClear) {
@@ -196,5 +308,15 @@ app.addEventListener('click', (event) => {
   actions[el.dataset.action]?.(el);
 });
 
-window.addEventListener('hashchange', render);
+// The note about the invented network also closes with Escape or a tap anywhere else.
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.brand-note, .brand-name')) closeBrandNote();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeBrandNote({ returnFocus: true });
+});
+
+setInterval(clockTick, 1000);
+
+window.addEventListener('hashchange', () => render());
 render();
