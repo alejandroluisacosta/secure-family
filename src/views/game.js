@@ -15,7 +15,8 @@ const PICTURES = {
   padlock: drawing('<path d="M18 27v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#2e1f14" stroke-width="5"/><rect x="10" y="26" width="38" height="27" rx="7" fill="#a23b5e"/><circle cx="29" cy="37" r="4" fill="#fff"/><path d="M29 38v8" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'),
 };
 
-const title = (text) => `<h1 class="game-title" tabindex="-1">${escapeHtml(text)}</h1>`;
+/** Focus lands on the title, so it also points screen readers to the message on the drawn phone. */
+const title = (text) => `<h1 class="game-title" tabindex="-1" aria-describedby="phone-content">${escapeHtml(text)}</h1>`;
 const paragraph = (text) => `<p>${escapeHtml(text)}</p>`;
 const tag = (text, look = '') => `<span class="tag${look ? ` tag--${look}` : ''}">${escapeHtml(text)}</span>`;
 const actions = (...buttons) => `<div class="stack">${buttons.join('')}</div>`;

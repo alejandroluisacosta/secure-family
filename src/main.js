@@ -35,6 +35,10 @@ if (!state.device) state.device = detectDevice(navigator.userAgent);
 const session = { open: null, confirmClear: false, play: null };
 let lastRouteKey = null;
 
+// A second tap of a double tap must not answer the game step that has just appeared under it.
+const NEW_STEP_GUARD_MS = 400;
+let newStepAt = -Infinity;
+
 function detectDevice(userAgent = '') {
   if (/android/i.test(userAgent)) return 'android';
   if (/iphone|ipad|ipod/i.test(userAgent)) return 'iphone';
@@ -125,6 +129,8 @@ function render({ newStep = false } = {}) {
   const routeChanged = lastRouteKey !== null && routeKey !== lastRouteKey;
   const firstRender = lastRouteKey === null;
   lastRouteKey = routeKey;
+  if (routeChanged || newStep) newStepAt = performance.now();
+  app.classList.toggle('is-redraw', !firstRender && !routeChanged && !newStep);
 
   if (scrollToItem) {
     const el = document.getElementById(`item-${scrollToItem}`);
@@ -302,10 +308,35 @@ const actions = {
   },
 };
 
+/**
+ * Covers the whole screen, because a new step also scrolls to the top.
+ * detail is 0 for the keyboard, which can't double tap: focus has already moved to the new heading.
+ */
+function isDoubleTap(event) {
+  return event.detail > 0
+    && session.play !== null
+    && performance.now() - newStepAt < NEW_STEP_GUARD_MS;
+}
+
+// Without this, the second tap would also take the focus away from the new heading.
+app.addEventListener('mousedown', (event) => {
+  if (isDoubleTap(event)) event.preventDefault();
+});
+
 app.addEventListener('click', (event) => {
+  if (isDoubleTap(event)) {
+    event.preventDefault();
+    return;
+  }
   const el = event.target.closest('[data-action]');
   if (!el || !app.contains(el)) return;
   actions[el.dataset.action]?.(el);
+});
+
+// The address holds the route, so the skip link moves focus itself instead of changing it.
+document.querySelector('.skip-link').addEventListener('click', (event) => {
+  event.preventDefault();
+  (app.querySelector('h1') ?? app).focus();
 });
 
 // The note about the invented network also closes with Escape or a tap anywhere else.

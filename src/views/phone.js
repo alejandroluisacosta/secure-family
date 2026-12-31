@@ -283,6 +283,6 @@ export function phone(ctx, game, position) {
       <div class="phone__bar" aria-hidden="true"><span>${escapeHtml(t('phoneTime'))}</span><span class="phone__battery"></span></div>
       ${hasClock(game, position, state.games.noClock) ? `
       <div class="clock${clockIsLow(seconds) ? ' clock--low' : ''}" role="timer"><span>${escapeHtml(pick(game.clockLabel, lang))}</span><strong class="clock__time">${clockText(seconds)}</strong></div>` : ''}
-      ${screenHtml({ game, position, lang, t })}
+      <div class="phone__content" id="phone-content">${screenHtml({ game, position, lang, t })}</div>
     </section>`;
 }

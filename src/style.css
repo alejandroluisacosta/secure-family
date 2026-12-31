@@ -865,6 +865,7 @@ li:nth-child(even) > .game-card .game-card__picture { background: var(--accent);
   top: 0;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
   margin: -12px -20px;
@@ -888,6 +889,9 @@ li:nth-child(even) > .game-card .game-card__picture { background: var(--accent);
   cursor: pointer;
 }
 .game-nav__button:hover { border-color: var(--accent); }
+@media (max-width: 350px) {
+  .game-nav__button { gap: 6px; padding: 0 8px; font-size: 13px; }
+}
 
 .game { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 6px; color: var(--body); }
 .game__phone { position: relative; width: 100%; max-width: 350px; margin: 0 auto; }
@@ -941,6 +945,7 @@ li:nth-child(even) > .game-card .game-card__picture { background: var(--accent);
   border-radius: 3px;
   background: linear-gradient(90deg, currentColor 70%, transparent 0);
 }
+.phone__content { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .phone__screen { display: flex; flex-direction: column; flex: 1; min-height: 290px; overflow: auto; }
 
 .clock {
@@ -1229,6 +1234,8 @@ button.fake-button { cursor: pointer; }
 /* Messages on the drawn phone arrive one at a time */
 
 .arrives { animation: rise-in 400ms ease-out var(--delay, 0s) both; }
+/* Redrawn for a new language or clock setting: nothing arrives again. */
+.is-redraw .arrives { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .arrives, .ring { animation: none; }
