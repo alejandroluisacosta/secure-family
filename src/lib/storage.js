@@ -5,7 +5,15 @@
 const KEY = 'secure-family:v1';
 
 export function emptyState() {
-  return { lang: null, answers: {}, done: {}, tabs: {}, device: null };
+  return {
+    lang: null,
+    answers: {},
+    done: {},
+    tabs: {},
+    device: null,
+    // played[id] is true; practice[id] is the best score, and having one means the practice was finished.
+    games: { played: {}, practice: {}, noClock: false },
+  };
 }
 
 function isPlainObject(value) {
@@ -34,6 +42,20 @@ export function sanitize(raw) {
     for (const [id, value] of Object.entries(raw.tabs)) {
       if (typeof value === 'string') state.tabs[id] = value.slice(0, 32);
     }
+  }
+  if (isPlainObject(raw.games)) {
+    const { played, practice, noClock } = raw.games;
+    if (isPlainObject(played)) {
+      for (const [id, value] of Object.entries(played)) {
+        if (value === true) state.games.played[id] = true;
+      }
+    }
+    if (isPlainObject(practice)) {
+      for (const [id, score] of Object.entries(practice)) {
+        if (Number.isInteger(score) && score >= 0 && score <= 5) state.games.practice[id] = score;
+      }
+    }
+    state.games.noClock = noClock === true;
   }
   return state;
 }

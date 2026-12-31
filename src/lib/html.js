@@ -18,6 +18,7 @@ const PATHS = {
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/>',
   message: '<path d="M4 5h16v11H8l-4 4z"/><path d="M12 8v3M12 13.5v.01"/>',
   external: '<path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/>',
+  restart: '<path d="M4 5v5h5M4.6 10a8 8 0 1 1-.4 4"/>',
   bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
 };
 
