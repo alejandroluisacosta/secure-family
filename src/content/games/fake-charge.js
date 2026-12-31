@@ -13,7 +13,7 @@ export const fakeCharge = {
     from: { en: 'Lirio Bank', es: 'Banco Lirio' },
     text: {
       en: ['A payment of ', '€489.90', ' is being processed'],
-      es: ['Se está tramitando un pago de ', '489,90 €'],
+      es: ['Se está tramitando un pago de ', '489,90\u00a0€'],
     },
   },
   tag: { en: 'Practice message', es: 'Mensaje de práctica' },
@@ -85,7 +85,7 @@ export const fakeCharge = {
         {
           label: {
             en: 'Hang up and risk losing the €489.90',
-            es: 'Colgar y arriesgarme a perder los 489,90 €',
+            es: 'Colgar y arriesgarme a perder los 489,90\u00a0€',
           },
           target: 'hungUp',
         },
@@ -100,7 +100,7 @@ export const fakeCharge = {
         {
           label: {
             en: 'Hang up and risk losing the €489.90',
-            es: 'Colgar y arriesgarme a perder los 489,90 €',
+            es: 'Colgar y arriesgarme a perder los 489,90\u00a0€',
           },
           target: 'hungUp',
         },
@@ -137,7 +137,7 @@ export const fakeCharge = {
       text: [
         {
           en: "The code didn't cancel anything. It approved a transfer of €2,400 to the scammer. There was never a €489.90 payment.",
-          es: 'El código no anulaba nada. Servía para aprobar una transferencia de 2.400 € al estafador. El pago de 489,90 € nunca existió.',
+          es: 'El código no anulaba nada. Servía para aprobar una transferencia de 2.400\u00a0€ al estafador. El pago de 489,90\u00a0€ nunca existió.',
         },
         {
           en: 'If this ever happens to you: call your bank straight away on the number on your card, then report it to the police. It happens to careful people too, and acting fast can help.',
@@ -169,11 +169,11 @@ export const fakeCharge = {
       text: [
         {
           en: "You opened your bank's app yourself, and there is no €489.90 payment. The message was a lie.",
-          es: 'Has abierto tú la app de tu banco y no hay ningún pago de 489,90 €. El mensaje era mentira.',
+          es: 'Has abierto tú la app de tu banco y no hay ningún pago de 489,90\u00a0€. El mensaje era mentira.',
         },
         {
-          en: 'This works every time: if the message had been real, you would have found out here too.',
-          es: 'Esto funciona siempre: si el mensaje hubiera sido verdad, también lo habrías visto aquí.',
+          en: 'This is the safe way to check, whether the message is real or not. If you still have doubts, call the number on your card.',
+          es: 'Esta es la forma segura de comprobarlo, sea verdadero o no el mensaje. Si te quedan dudas, llama al número que aparece en tu tarjeta.',
         },
       ],
     },
@@ -201,7 +201,7 @@ export const fakeCharge = {
       text: [
         {
           en: "Not rushing kept you safe. One more step would give you peace of mind: check your account in the bank's app.",
-          es: 'No darte prisa te ha protegido. Un paso más te dejaría tranquilo del todo: revisar tu cuenta en la app del banco.',
+          es: 'No darte prisa te ha protegido. Para tu tranquilidad, un paso más: revisa tu cuenta en la app del banco.',
         },
         {
           en: 'That way, if a strange payment were ever real, you would notice.',
@@ -217,7 +217,7 @@ export const fakeCharge = {
       {
         text: {
           en: 'a payment of €489.90 to MEGAVOLT STORE',
-          es: 'se está tramitando un pago de 489,90 € en MEGAVOLT STORE',
+          es: 'se está tramitando un pago de 489,90\u00a0€ en MEGAVOLT STORE',
         },
         sign: 2,
       },
@@ -245,7 +245,7 @@ export const fakeCharge = {
       from: { en: 'Lirio Bank', es: 'Banco Lirio' },
       text: {
         en: 'Code 718 204 to confirm a transfer of €2,400. Never share this code.',
-        es: 'Código 718 204 para confirmar una transferencia de 2.400 €. No compartas nunca este código.',
+        es: 'Código 718 204 para confirmar una transferencia de 2.400\u00a0€. No compartas nunca este código.',
       },
     },
     question: { en: 'Why does it say “transfer”?', es: '¿Por qué pone «transferencia»?' },
@@ -254,20 +254,20 @@ export const fakeCharge = {
       es: 'Es solo la forma en que lo escribe el sistema. Pero dese prisa: en dos minutos ya no podré ayudarle.',
     },
     balanceLabel: { en: 'Your balance', es: 'Tu saldo' },
-    balance: { en: '€3,120.45', es: '3.120,45 €' },
-    balanceLost: { en: '€720.45', es: '720,45 €' },
+    balance: { en: '€3,120.45', es: '3.120,45\u00a0€' },
+    balanceLost: { en: '€720.45', es: '720,45\u00a0€' },
     movementsLabel: { en: 'Latest movements', es: 'Últimos movimientos' },
     movements: [
       {
         name: { en: 'Supermarket', es: 'Supermercado' },
-        amount: { en: '−€42.10', es: '−42,10 €' },
+        amount: { en: '−€42.10', es: '−42,10\u00a0€' },
       },
-      { name: { en: 'Pension', es: 'Pensión' }, amount: { en: '+€1,240.00', es: '+1.240,00 €' } },
-      { name: { en: 'Electricity', es: 'Luz' }, amount: { en: '−€58.75', es: '−58,75 €' } },
+      { name: { en: 'Pension', es: 'Pensión' }, amount: { en: '+€1,240.00', es: '+1.240,00\u00a0€' } },
+      { name: { en: 'Electricity', es: 'Luz' }, amount: { en: '−€58.75', es: '−58,75\u00a0€' } },
     ],
     stolen: {
       name: { en: 'Transfer to an unknown account', es: 'Transferencia a una cuenta desconocida' },
-      amount: { en: '−€2,400.00', es: '−2.400,00 €' },
+      amount: { en: '−€2,400.00', es: '−2.400,00\u00a0€' },
     },
   },
   todo: {
@@ -335,9 +335,9 @@ export const fakeCharge = {
       from: { en: 'Parcels', es: 'Paquetería' },
       text: {
         en: 'Your parcel is being held. Pay €1.99 today or it will be returned:',
-        es: 'Tu paquete está retenido. Paga 1,99 € hoy o será devuelto:',
+        es: 'Tu paquete está retenido. Paga 1,99\u00a0€ hoy o será devuelto:',
       },
-      link: { en: 'envio-pago.example', es: 'envio-pago.example' },
+      link: { en: 'parcel-payment.example', es: 'envio-pago.example' },
       why: {
         en: "It rushes you and gives you a link to pay. The small amount is bait: they want your card details. Check your order in the shop's own app.",
         es: 'Te mete prisa y te da un enlace para pagar. La cantidad pequeña es el cebo: quieren los datos de tu tarjeta. Mira tu pedido en la app de la tienda.',
@@ -361,7 +361,7 @@ export const fakeCharge = {
       from: { en: 'Unknown number', es: 'Número desconocido' },
       text: {
         en: 'Hi Mum, my phone broke and this is my new number. I have to pay a bill today. Can you send me €600?',
-        es: 'Hola mamá, se me ha roto el móvil y este es mi número nuevo. Tengo que pagar una factura hoy. ¿Me envías 600 €?',
+        es: 'Hola mamá, se me ha roto el móvil y este es mi número nuevo. Tengo que pagar una factura hoy. ¿Me envías 600\u00a0€?',
       },
       why: {
         en: 'A new number, money and a hurry. Call your child on their usual number before doing anything.',
@@ -377,7 +377,7 @@ export const fakeCharge = {
       },
       text: {
         en: 'Your card payment of €64.20 was declined. You can see the details in your app.',
-        es: 'Tu pago con tarjeta de 64,20 € ha sido rechazado. Puedes ver los detalles en tu app.',
+        es: 'Tu pago con tarjeta de 64,20\u00a0€ ha sido rechazado. Puedes ver los detalles en tu app.',
       },
       why: {
         en: 'It fits what just happened, and it gives no link or number. Even so, you check it the same safe way: by opening the app yourself.',
@@ -391,7 +391,7 @@ export const fakeCharge = {
         en: 'Your account will be closed in 24 hours for breaking our rules. Confirm your password here:',
         es: 'Tu cuenta se cerrará en 24 horas por incumplir las normas. Confirma tu contraseña aquí:',
       },
-      link: { en: 'cuenta-ayuda.example', es: 'cuenta-ayuda.example' },
+      link: { en: 'account-help.example', es: 'cuenta-ayuda.example' },
       why: {
         en: "It scares you, rushes you and asks for your password through a link. If you're worried, open the app yourself and look for the notice there.",
         es: 'Te asusta, te mete prisa y te pide la contraseña con un enlace. Si te preocupa, abre tú la app y busca el aviso allí.',

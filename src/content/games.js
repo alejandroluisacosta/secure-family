@@ -21,6 +21,7 @@
 //   brand, brandNote   an invented name that needs explaining, and the note that explains it
 //   todo, signs, messages, moral   the lesson; signs[].main marks the most important sign
 //
+// In Spanish amounts, \u00a0 is a space that keeps the € on the same line as the number.
 // In messages (the practice), context says what the person was doing when the message arrived.
 
 import { fakeCharge } from './games/fake-charge.js';

@@ -228,8 +228,8 @@ export const accountClosing = {
           es: 'Has abierto tú la app y todo está bien. El correo era mentira.',
         },
         {
-          en: 'This works every time: if there were a real problem, you would see the notice here.',
-          es: 'Esto funciona siempre: si hubiera un problema de verdad, verías el aviso aquí.',
+          en: 'This is the safe way to check any message like this. If you still have doubts, look for help inside the app, never through the email.',
+          es: 'Esta es la forma segura de comprobar cualquier mensaje así. Si te quedan dudas, busca ayuda dentro de la app, nunca a través del correo.',
         },
       ],
     },
@@ -245,7 +245,7 @@ export const accountClosing = {
         },
         {
           en: 'For peace of mind, open the app yourself and check that there are no notices.',
-          es: 'Para quedarte tranquilo del todo, abre tú la app y comprueba que no hay avisos.',
+          es: 'Para tu tranquilidad, abre tú la app y comprueba que no hay avisos.',
         },
       ],
     },
@@ -307,7 +307,7 @@ export const accountClosing = {
       label: { en: 'Message sent from your account', es: 'Mensaje enviado desde tu cuenta' },
       request: {
         en: "Hi! I'm in trouble. Can you lend me €300 today? I'll give it back tomorrow.",
-        es: '¡Hola! Tengo un problema. ¿Me prestas 300 € hoy? Mañana te los devuelvo.',
+        es: '¡Hola! Tengo un problema. ¿Me prestas 300\u00a0€ hoy? Mañana te los devuelvo.',
       },
       answer: { en: 'Of course! Where do I send it?', es: '¡Claro! ¿Adónde te los envío?' },
     },
